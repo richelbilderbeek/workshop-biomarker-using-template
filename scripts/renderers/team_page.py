@@ -7,6 +7,12 @@ def render_team_page(team):
 
     role_sections = [
         (
+            "Founders",
+            "Founders started the training, and shaped it as a whole.",
+            "Founder",
+            "course-team-grid-members",
+        ),
+        (
             "Training leads",
             "Training leads are responsible for the overall development, coordination, and delivery of the training.",
             "Training lead",

@@ -1,8 +1,8 @@
 team:
 
   # The people behind the SciLifeLab Training Webpage Template.
-  # Used only while website.template is true in data/website.yml or
-  # landing/data/website.yml (see _template/course.yml).
+  # Used only while website.template is true in data/website.yml
+  # (see _template/course.yml).
 
   members:
 

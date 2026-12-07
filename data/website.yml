@@ -29,13 +29,9 @@ website:
   # The year and month of this training instance as YYYYMM, in quotes.
   # For example "202706" for a training given in June 2027.
   #
-  # It decides:
-  #   - the address of the website: the instance is published in the
-  #     folder with this name, for example .../202706/. The landing page
-  #     links to it by itself. Only the current training instance is
-  #     online: when you change this value, the website of the previous
-  #     training instance is removed.
-  #   - the version on Zenodo, unless reuse.version in course.yml is set.
+  # It is used as the version of the training, for example on Zenodo
+  # and in the citation, unless reuse.version in course.yml is set. The
+  # website itself is always at the same address.
   #
   # "000000" is the template's example training instance. Change it when
   # you set up your training instance, and again each time you start

@@ -1,1 +1,1 @@
-"""Landing generation scripts package."""
+"""The scripts that build the training website."""

@@ -21,8 +21,6 @@ project:
   resources:
     - img
     - js
-    # The landing page is a separate website, in its own folder.
-    - "!landing/"
     
 website:
   favicon: img/favicon.png

@@ -1,5 +1,5 @@
 """
-The footer of the landing page.
+The footer of the website.
 
 Most of the footer comes from the other data files, so nothing needs to
 be filled in twice:

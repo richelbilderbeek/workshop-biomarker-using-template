@@ -1,25 +1,21 @@
 # Training Instance Developer Specification
 
-This document describes the technical architecture, data model, validation, generated files, FAIR metadata and deployment of the **training instance** in the main folder of the repository.
+This document describes the technical architecture, data model, validation, generated files, FAIR metadata and deployment of the **training website**: the one training instance in the main folder of the repository.
 
-It is intended for developers and maintainers of the SciLifeLab Training Webpage Template. Instructions for training organisers are provided in the [User Guide](https://richelbilderbeek.github.io/scilifelab-training-template-user-guide/). The landing page, in `landing/`, is documented separately in `docs/developer/landing-runbook.md`.
+It is intended for developers and maintainers of the SciLifeLab Training Webpage Template. Instructions for training organisers are provided in the [User Guide](https://richelbilderbeek.github.io/scilifelab-training-template-user-guide/).
 
 This document describes implemented behaviour, not planned functionality. For exact behaviour, the code in `scripts/` and the authored `.qmd` files is authoritative. Keep this document in sync when that code changes (see [section 17](#17-keeping-this-specification-current)).
 
 ## 1. Architecture overview
 
-The published website consists of two layers:
-
-- the **landing page**, built from `landing/` on `main` and published at the root of the website;
-- the **training instance**, built from the main folder of `main` and published in its own subdirectory.
+The published website is one training instance, built from the main folder of `main` and published at the root of the GitHub Pages address.
 
 | Source | Purpose | Published location |
 |---|---|---|
-| `main`, `landing/` | Landing page source | `/` |
-| `main`, main folder | The training instance (`website.instance` in `data/website.yml`) | `/YYYYMM/`, replacing every other instance directory |
+| `main` | The training instance | `/` |
 | Branch `gh-pages` | Machine-managed published output | Entire published website |
 
-A training instance is one time a training is given. There is only one: the current one, in the main folder of `main`, and what is on `main` is what is online. When the training is given again, the same files are updated and `website.instance` is changed; the next publication removes the directory of the previous instance. There are no branches per training instance, and tags play no part in publishing: they only label a version with a release number, for example for a Zenodo release. The landing page links to `./YYYYMM/` by itself (see `docs/developer/landing-runbook.md`).
+A training instance is one time a training is given. There is only one: the current one, and what is on `main` is what is online. When the training is given again, the same files are updated and `website.instance` is changed. There are no branches per training instance and no separate landing page: the overview, Syllabus and Team pages describe the training. Tags play no part in publishing: they only label a version with a release number, for example for a Zenodo release.
 
 > [!IMPORTANT]
 > Do not edit `gh-pages` directly during normal development. It contains machine-managed published output. Manual changes should only be made as part of a targeted recovery procedure (see [section 16](#16-deployment-recovery)).
@@ -50,10 +46,9 @@ Everything else (renderers, styles, scripts and workflows) is template code, mai
 ```text
 main/
 ├── .github/workflows/
-│   ├── deploy-instance.yml      # Instance deployment
-│   └── deploy-landing.yml       # Landing page deployment
+│   ├── deploy.yml               # Deployment
+│   └── validate.yml             # Pull request checks
 ├── _template/                   # Citation metadata of the template itself
-├── landing/                     # Landing page (see landing-runbook.md)
 ├── _generated/                  # Generated fragments (build output)
 ├── _sections/                   # Reusable page sections (navbar, footer, ...)
 ├── _site/                       # Rendered website (build output)
@@ -74,16 +69,14 @@ main/
 ├── docs/
 │   ├── _developer-SPEC.md       # This document
 │   ├── _template-README.md      # README template for a training
-│   └── developer/               # Landing page documentation
+│   └── developer/               # Migration notes from earlier versions
 ├── img/
 ├── js/schedule.js               # Schedule and "Next up" behaviour
 ├── scripts/
 │   ├── content.py               # Content section and page loading
-│   ├── generate_landing.py      # Landing page pre-render entry point
 │   ├── loaders.py               # YAML loading
-│   ├── preview.py               # Live preview of the instance
-│   ├── preview_landing.py       # Live preview of the landing page
-│   ├── render_course.py         # Instance pre-render entry point
+│   ├── preview.py               # Live preview of the website
+│   ├── render_course.py         # Pre-render entry point
 │   ├── utils.py
 │   ├── validators.py            # Data validation
 │   ├── writer.py                # Writes generated fragments
@@ -99,7 +92,7 @@ main/
 └── README.md                    # Partly generated (see section 13.4)
 ```
 
-Only the pages in the `render` list of `_quarto.yml` are built: `index.qmd`, the page shells and `content/`. The `landing/` folder is a separate Quarto project, and is excluded from the instance's resources. Files and folders starting with `_` or `.` are never rendered by Quarto, so the documentation files in `docs/` also start with an underscore as an extra safeguard. Other files in `docs/`, such as the example image, PDF and video, are copied to the website because content pages link to them.
+Only the pages in the `render` list of `_quarto.yml` are built: `index.qmd`, the page shells and `content/`. Files and folders starting with `_` or `.` are never rendered by Quarto, so the documentation files in `docs/` also start with an underscore as an extra safeguard. Other files in `docs/`, such as the example image, PDF and video, are copied to the website because content pages link to them.
 
 ## 3. Render flow
 
@@ -182,6 +175,7 @@ Do not edit files in `_generated/`. They are overwritten on every render.
 | `target_audience` | Yes | Syllabus, README, Bioschemas |
 | `learning_outcomes` | Yes, non-empty list | Syllabus, README, Bioschemas `teaches` |
 | `keywords` | Yes, list | Syllabus, README, citation, Zenodo, Bioschemas (required by Bioschemas) |
+| `topics` | No, list | Syllabus ("Topics covered"); left out when empty |
 | `organizers` | Yes, non-empty list | Syllabus, Bioschemas `provider` and `organizer` |
 | `contact.email` | Yes | Contact boxes on the Preparation and Practicalities pages |
 | `subtitle`, `duration`, `instruction`, `credits`, `expertise_level`, `prerequisites`, `examination`, `content_providers` | No | Syllabus; some also README and Bioschemas |
@@ -197,7 +191,7 @@ Dates use `YYYY-MM-DD`.
 | Field | Required | Notes |
 |---|---|---|
 | `given_names`, `family_names` | Yes | Used for the citation and Zenodo. The display `name` is built from them |
-| `roles` | Yes, non-empty list | `Training lead`, `Instructor` and/or `Contributor` |
+| `roles` | Yes, non-empty list | `Founder`, `Training lead`, `Instructor` and/or `Contributor` |
 | `affiliation` | Yes | |
 | `email` | No | Required when `course_contact: true` |
 | `course_contact` | No | At least one member must have `course_contact: true` and an email |
@@ -213,7 +207,7 @@ A `name` field is still accepted for older data files. In that case the last wor
 
 Contains the instance id, the navbar logos, welcome section, registration banner, quick-link page definitions, footer and content sections. Three parts are used beyond the website itself:
 
-- `instance` is the year and month of the training instance as `YYYYMM`, in quotes. It is the instance id: the folder the instance is published in, the folder the landing page links to, and the default version (see [section 13.1](#131-instance-identity)). `"000000"` is the template's example instance.
+- `instance` is the year and month of the training instance as `YYYYMM`, in quotes. It is the instance id, used as the default version (see [section 13.1](#131-instance-identity)). `"000000"` is the template's example instance.
 - `footer.repository.url` is used to work out the website address of the instance (see [section 13.1](#131-instance-identity)). The validator requires it to be a GitHub repository address (`https://github.com/<owner>/<repo>`).
 - `pages` must keep all seven keys (`content`, `syllabus`, `schedule`, `practicalities`, `preparation`, `resources`, `faq`), because the quick-links renderer reads them directly.
 
@@ -390,7 +384,7 @@ The DOI and citation are the same as in `CITATION.cff` and the README: the Sylla
 | Practicalities | `practicalities.yml` | `intro`, `venue` (with OpenStreetMap embed from `map_url`), `transport`, `accommodation`, `food`, `additional` |
 | Announcements | `announcements.yml` | All items, newest first |
 | Resources | `resources.yml` | Fixed categories, each a list of titled links |
-| Team | `team.yml` | Grouped by role: training leads, instructors, contributors. A person with several roles appears in each group. Course contacts are marked |
+| Team | `team.yml` | Grouped by role: founders, training leads, instructors, contributors. A person with several roles appears in each group. Course contacts are marked |
 | FAQ | `faq.yml` | Accordion |
 
 All information pages share the page header classes (`.course-page-label`, `.course-page-title`, `.course-page-intro`). Preparation and Practicalities share the contact box (`.course-page-contact`).
@@ -467,8 +461,6 @@ Funding is not validated: an entry without a funder is skipped.
 
 All FAIR metadata is generated by `scripts/renderers/fair.py` from `course.yml`, `team.yml` and `website.yml`.
 
-The landing page calls the same `fair.py` with `scope="course"` to describe the training as a whole (see `docs/developer/landing-runbook.md`). The instance uses the default `scope="instance"`.
-
 In template mode (`website.template: true` in `data/website.yml`), `CITATION.cff` and `.zenodo.json` describe the template itself, from `_template/course.yml` and `_template/team.yml`, with `scope="course"`, so a release of the template is archived as the template.
 
 | Output | Location | Purpose |
@@ -485,8 +477,7 @@ Files are only rewritten when their content changes, so a render without data ch
 | Value | Derived from |
 |---|---|
 | Instance id (`YYYYMM`) | `website.instance` in `data/website.yml` (required, six digits) |
-| Instance website | `https://<owner>.github.io/<repo>/YYYYMM/`, from `footer.repository.url`; overridden by `reuse.website_url` |
-| Training (landing page) website | The instance website without `YYYYMM/` |
+| Website | `https://<owner>.github.io/<repo>/`, from `footer.repository.url`; overridden by `reuse.website_url`. The training and the instance have the same address |
 | Version | `reuse.version`, or the instance id |
 
 The instance id does not depend on the branch being built, so a local preview and a build of `main` give the same metadata.
@@ -497,7 +488,7 @@ Each training has one **concept DOI** (`reuse.doi`), which always resolves to th
 
 - **The most specific DOI** (the version DOI if set, otherwise the concept DOI) is used in `CITATION.cff` (`doi`), the README badge, the README citation and the Syllabus.
 - **When both DOIs are set**, `CITATION.cff` lists both under `identifiers`.
-- **Authors** are team members ordered training leads, instructors, contributors, excluding those with `citation_author: false`. Duplicate names are listed once.
+- **Authors** are team members ordered founders, training leads, instructors, contributors, excluding those with `citation_author: false`. Duplicate names are listed once.
 - **The citation text** is `reuse.preferred_citation` when set, otherwise "Family, I.; Family, I. (year). Title. Version YYYYMM. DOI or website", with the year taken from `release_date`.
 - **The licence identifier** (SPDX, for example `CC-BY-4.0`) comes from `reuse.licence_id`, or is recognised from `reuse.licence`.
 
@@ -505,12 +496,12 @@ Each training has one **concept DOI** (`reuse.doi`), which always resolves to th
 
 The markup follows the Bioschemas [Course](https://bioschemas.org/profiles/Course/1.0-RELEASE) and [CourseInstance](https://bioschemas.org/profiles/CourseInstance/1.0-RELEASE) profiles: one Course, with this instance nested in `hasCourseInstance`.
 
-All instances of a training share the same Course `@id`: the landing page address with `#course`, also used by the Course markup on the landing page. Registries therefore recognise every instance as a run of the same course. The `@id` never changes: the concept DOI, once there is one, is given as `identifier`. The template's example instance (`000000`) gets no Bioschemas markup. The CourseInstance `@id` is the instance website with `#course-instance`.
+The Course `@id` is the website address with `#course`. It stays the same when the website moves on to the next training instance, so registries recognise every instance as a run of the same course. The `@id` never changes: the concept DOI, once there is one, is given as `identifier`. The template's example instance (`000000`) gets no Bioschemas markup. The CourseInstance `@id` is the instance website with `#course-instance`.
 
 | Course field | Source |
 |---|---|
 | `name`, `description`, `keywords` | `title`, `description`, `keywords` (all required by Bioschemas) |
-| `url` | Landing page website |
+| `url` | Website |
 | `identifier` | Concept DOI |
 | `license` | `reuse.licence_url` |
 | `educationalLevel`, `teaches`, `coursePrerequisites`, `audience` | `expertise_level`, `learning_outcomes`, `prerequisites`, `target_audience` |
@@ -563,22 +554,20 @@ Zenodo can only link grants from a fixed list of funders, identified by their fu
 
 ## 14. GitHub Actions
 
-`.github/workflows/deploy-instance.yml` runs on pushes to `main` (except changes to `landing/` only), and can be started by hand (`workflow_dispatch`). Tags don't trigger it. It runs on `ubuntu-22.04`, in the `deploy-instance` concurrency group:
+`.github/workflows/deploy.yml` runs on pushes to `main`, and can be started by hand (`workflow_dispatch`). Tags don't trigger it. It runs on `ubuntu-22.04`, in the `deploy` concurrency group:
 
 1. Check out `main`.
 2. Set up Python 3.12 and install `requirements.txt` (PyYAML).
-3. Read `website.instance` from `data/website.yml`, and fail when it is not six digits.
-4. Set up Quarto 1.3.340 (pinned, the same as for the landing page).
-5. Render the instance site (`quarto render`, which runs the pre-render script).
-6. Commit changed generated metadata files (`CITATION.cff`, `.zenodo.json`, `README.md`) back to `main`. Commits pushed with the workflow token do not trigger a new run.
-7. Create the `gh-pages` branch with one empty commit if it doesn't exist yet (`deploy-landing.yml` does the same), so a new repository doesn't need to copy it from the template. Check out `gh-pages`, remove every instance directory (`YYYYMM`, and `YYMM` from earlier versions of the template), copy `_site/` to `gh-pages/YYYYMM/`, and keep `.nojekyll`.
-8. Commit and push to `gh-pages`, if anything changed. When the push is rejected because the landing page was published at the same time, rebase on `gh-pages` and retry, up to three times.
+3. Set up Quarto 1.3.340 (pinned).
+4. Render the website (`quarto render`, which runs the pre-render script; it stops when a data file is invalid, for example when `website.instance` is not six digits).
+5. Commit changed generated metadata files (`CITATION.cff`, `.zenodo.json`, `README.md`) back to `main`. Commits pushed with the workflow token do not trigger a new run.
+6. Create the `gh-pages` branch with one empty commit if it doesn't exist yet, so a new repository doesn't need to copy it from the template. GitHub Pages must still be switched on once, under **Settings → Pages**, deploying from `gh-pages`.
+7. Check out `gh-pages`, and replace its contents with `_site/` (keeping `.nojekyll`). This also removes the landing page and instance folders of earlier versions of the template.
+8. Commit and push to `gh-pages`, if anything changed.
 
-`deploy-landing.yml` also runs when `data/website.yml` changes, so the landing page's link to `./YYYYMM/` and its registration button follow the instance.
+`.github/workflows/validate.yml` runs on pull requests to `main`: it runs the tests, renders the website, validates `CITATION.cff` with `cffconvert`, and checks that no raw YAML data ends up in `_site`.
 
 Local development uses the same versions: Python 3.12 with `requirements.txt`, and Quarto 1.3.340.
-
-The instance deployment only writes instance directories (six digits, `YYYYMM`) on `gh-pages`: it replaces its own and removes all others. It never changes the landing page files at the root.
 
 ## 15. Publishing a release on Zenodo
 
@@ -593,11 +582,7 @@ When `main` moves on to the next instance, empty `version_doi` and `release_date
 
 ## 16. Deployment recovery
 
-If an instance deployment fails or publishes incorrect output:
-
-1. Fix the problem on `main` and push. The workflow replaces `gh-pages/YYYYMM/` completely.
-2. If incorrect files were written outside `gh-pages/YYYYMM/`, remove only those files in a targeted cleanup commit on `gh-pages`.
-3. Check that the landing page is intact.
+If a deployment fails or publishes incorrect output, fix the problem on `main` and push: the workflow replaces the contents of `gh-pages` completely.
 
 If the "Commit generated metadata files" step fails because `main` changed in the meantime, re-run the workflow.
 
@@ -616,7 +601,6 @@ Update this document when a change affects:
 ## 18. Related documentation
 
 - [User Guide](https://richelbilderbeek.github.io/scilifelab-training-template-user-guide/): instructions for training organisers.
-- `docs/developer/landing-runbook.md` on `main`: landing page architecture and deployment.
-- `docs/developer/landing-migration-map.md` on `main`: mapping of the legacy landing page configuration.
-- `docs/_template-README.md`: README template for training instances.
+- `docs/developer/landing-migration-map.md`: how earlier versions of the template, with a landing page and instance branches, map to this one.
+- `docs/_template-README.md`: README template for a training.
 - `CONTRIBUTING.md`: how to contribute to the training materials.

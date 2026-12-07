@@ -2,23 +2,19 @@ course:
 
   # Metadata of the SciLifeLab Training Webpage Template itself.
   #
-  # Used only while website.template is true:
-  #   - in data/website.yml: CITATION.cff and .zenodo.json then
-  #     describe the template instead of the example training;
-  #   - in landing/data/website.yml: the footer of the landing page
-  #     then describes the template.
+  # Used only while website.template is true in data/website.yml:
+  # CITATION.cff and .zenodo.json then describe the template instead of
+  # the example training.
   #
   # Using the template for your own training? Set website.template to
-  # false in both files. This folder is then no longer used, and you
-  # can delete it.
+  # false. This folder is then no longer used, and you can delete it.
 
   title: "SciLifeLab Training Webpage Template"
 
   description: >-
     A Quarto-based template for creating, publishing and maintaining
-    FAIR, reusable training websites with GitHub Pages. A landing page
-    lists all instances of a training, and each training instance has
-    its own website with an overview, schedule, content pages, syllabus
+    FAIR, reusable training websites with GitHub Pages. The website of
+    a training has an overview, schedule, content pages, syllabus, team
     and information pages, generated from structured data files.
 
   keywords:
@@ -33,7 +29,6 @@ course:
 
   language: "English"
 
-  # Shown in the footer of the template's landing page.
   organizers:
     - "SciLifeLab Training Hub"
 

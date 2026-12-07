@@ -5,6 +5,9 @@ message: If you use or reuse these training materials, please cite them as below
 title: Training title
 abstract: Provide a short description of the training, including its main topic, purpose, or focus.
 authors:
+- family-names: Lastname0
+  given-names: Firstname0
+  affiliation: Institution or organisation
 - family-names: Lastname1
   given-names: Firstname1
   affiliation: Institution or organisation
@@ -26,6 +29,6 @@ keywords:
 - Keyword 2
 - Keyword 3
 license: CC-BY-4.0
-url: https://richelbilderbeek.github.io/workshop-biomarker-using-template/202705/
+url: https://richelbilderbeek.github.io/workshop-biomarker-using-template/
 repository-code: https://github.com/richelbilderbeek/workshop-biomarker-using-template
 version: '202705'

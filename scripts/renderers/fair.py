@@ -9,18 +9,17 @@ and website.yml), so there is only one place to edit:
 - README.md          the generated blocks, when the README has them
 - bioschemas.html    Bioschemas JSON-LD (e.g. for ELIXIR TeSS)
 
-This file is used both for the training instance in the main folder
-and for the landing page in the landing/ folder. The public functions
-take a "scope":
+The website is the one training instance, published at the root of
+the GitHub Pages address. The public functions take a "scope":
 
-- scope="instance" (default): the training instance in the main
-  folder. The website is the instance website, the version defaults
-  to the instance id (YYYYMM, website.instance in data/website.yml),
-  and the Bioschemas markup is a Course with this CourseInstance.
-- scope="course": the training as a whole, on the landing page.
-  The website is the landing page, the version is only set when
-  reuse.version is given, and the Bioschemas markup is the Course
-  only. It has the same @id as on the instance pages.
+- scope="instance" (default): the training instance. The version
+  defaults to the instance id (YYYYMM, website.instance in
+  data/website.yml), and the Bioschemas markup is a Course with this
+  CourseInstance.
+- scope="course": a description without an instance. Used in template
+  mode, for the citation files of the template itself: the version is
+  only set when reuse.version is given, and the Bioschemas markup is
+  the Course only.
 
 The generated files should never be edited by hand: they are
 overwritten on every render.
@@ -91,8 +90,7 @@ LANGUAGES = {
 }
 
 # Order in which team members are listed as authors.
-# "Founder" is used on the landing page, the other roles for the
-# training instance.
+# The roles of team members, in the order they are listed.
 ROLE_ORDER = ["Founder", "Training lead", "Instructor", "Contributor"]
 
 # Funders whose grants Zenodo can link to, with their funder DOI
@@ -535,7 +533,7 @@ def pages_url(website):
     Return the GitHub Pages address of the repository, e.g.
     https://organisation.github.io/repository/
 
-    This is where the landing page is published. Returns "" when
+    This is where the website is published. Returns "" when
     the repository URL in website.yml is not a GitHub address.
     """
 
@@ -554,54 +552,27 @@ def pages_url(website):
 
 def website_url(course, website):
     """
-    Return the URL of the website being described.
+    Return the URL of the website: reuse.website_url when given,
+    otherwise the GitHub Pages address of the repository, e.g.
+    https://organisation.github.io/repository/
 
-    Uses reuse.website_url when given. Otherwise it is derived from
-    the GitHub repository URL:
-
-    - for a training instance, the instance website, e.g.
-      https://organisation.github.io/repository/202505/
-    - for the training as a whole (scope="course"), the landing
-      page, e.g. https://organisation.github.io/repository/
+    There is only one training instance, published at the root of the
+    website, so the training and the instance have the same address.
     """
 
     reuse = course.get("reuse") or {}
     explicit = _text(reuse.get("website_url"))
 
-    if explicit:
-        return explicit
-
-    landing = pages_url(website)
-
-    if _course_scope():
-        return landing
-
-    instance = instance_id()
-
-    if not landing or not instance:
-        return ""
-
-    return f"{landing}{instance}/"
+    return explicit or pages_url(website)
 
 
 def course_url(course, website):
     """
-    Return the URL of the training as a whole: the landing page
-    that lists all instances, e.g.
-    https://organisation.github.io/repository/
+    Return the URL of the training as a whole: the same as the
+    website, because the training instance is published at the root.
     """
 
-    instance_url = website_url(course, website)
-
-    if _course_scope():
-        return instance_url
-
-    instance = instance_id()
-
-    if instance_url and instance:
-        return re.sub(rf"{instance}/?$", "", instance_url)
-
-    return instance_url
+    return website_url(course, website)
 
 
 def version(course):
@@ -1475,15 +1446,15 @@ def render_bioschemas(course, team, website):
     if not _course_scope() and instance_id() == "000000":
         return ""
 
-    # The instance has its own page; the course is shared by all instances.
+    # The course and the instance share one website.
     instance_url = website_url(course, website) or repository_url(website)
     course_page = course_url(course, website) or instance_url
 
     doi = concept_doi(course)
 
-    # The course identifier is always the landing page address with
-    # "#course", on the landing page and on every instance page, so all
-    # instances are recognised as runs of the same course. It never
+    # The course identifier is always the website address with
+    # "#course", so every training instance given on this website is
+    # recognised as a run of the same course. It never
     # changes, also not when a DOI is added later: the concept DOI is
     # given as "identifier" instead.
     course_id = f"{course_page}#course"
@@ -1557,9 +1528,8 @@ def render_bioschemas(course, team, website):
     }
 
     if _course_scope():
-        # The landing page describes the training as a whole. Language
-        # and funders belong to the Course; the instances describe
-        # themselves on their own pages, with the same Course @id.
+        # Without an instance, language and funders belong to the
+        # Course.
         data["inLanguage"] = language
         data["funder"] = instance["funder"]
     else:

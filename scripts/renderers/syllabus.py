@@ -141,6 +141,25 @@ def render_syllabus(course, team, website):
         html.append('</section>')
 
     # ---------------------------------------------------------
+    # Topics covered
+    # ---------------------------------------------------------
+
+    topics = [
+        topic
+        for topic in course.get("topics") or []
+        if topic
+    ]
+
+    if topics:
+        html.append('<section class="course-syllabus-section">')
+        html.append('<h2>Topics covered</h2>')
+        html.append('<ul class="course-syllabus-topics">')
+        for topic in topics:
+            html.append(f'<li>{topic}</li>')
+        html.append('</ul>')
+        html.append('</section>')
+
+    # ---------------------------------------------------------
     # Learning outcomes
     # ---------------------------------------------------------
 

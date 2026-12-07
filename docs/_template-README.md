@@ -28,18 +28,17 @@ Provide a short description of the training, including its main topic, purpose, 
 <!-- /generated:header -->
 
 <!-- Write this yourself -->
-This repository contains the website and teaching materials for this
-training. The `landing/` folder holds the
-[landing page](https://your-organisation.github.io/your-repository/),
-which describes the training as a whole. The main folder holds the
-current training instance (the current time the training is given).
-Everything on the `main` branch is published as the website.
+This repository contains the
+[website](https://your-organisation.github.io/your-repository/) and
+teaching materials for this training. Everything on the `main` branch
+is published as the website, which shows the current training instance
+(the current time the training is given).
 <!-- End of write this yourself. -->
 
 <!-- generated:course-information -->
 ## Training information
 
-- **Website:** <https://your-organisation.github.io/your-repository/202505/>
+- **Website:** <https://your-organisation.github.io/your-repository/>
 - **Dates:** 2026-01-01 – 2026-01-02
 - **Duration:** Number of days
 - **Mode:** Online / In-person / Hybrid
@@ -67,7 +66,6 @@ content/        training content pages, one folder per module
 instructors/    notes for instructors, one file per module
 data/           training information (team, schedule, ...)
 img/            images used on the website
-landing/        the landing page, with its own data/ folder
 ```
 
 - `content/`: the training materials, written in Markdown.
@@ -77,8 +75,6 @@ landing/        the landing page, with its own data/ folder
 - `data/`: the information shown on the website and used for the
   citation files, such as the training description, team and schedule.
 - `img/`: logos, photos and other images.
-- `landing/`: the landing page, which describes the training as a whole
-  and links to the current training instance.
 <!-- End of write this yourself. -->
 
 
@@ -117,7 +113,7 @@ report a problem or suggest a change.
 
 If you use these materials, please cite them as:
 
-> Lastname1, F.; Lastname2, F.; Lastname3, F. Training title. Version 202505. https://your-organisation.github.io/your-repository/202505/
+> Lastname1, F.; Lastname2, F.; Lastname3, F. Training title. Version 202505. https://your-organisation.github.io/your-repository/
 
 Citation metadata is available in [CITATION.cff](CITATION.cff).
 <!-- /generated:citation -->

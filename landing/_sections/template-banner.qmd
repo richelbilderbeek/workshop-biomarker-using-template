@@ -1,1 +1,0 @@
-{{< include _generated/template-banner.qmd >}}

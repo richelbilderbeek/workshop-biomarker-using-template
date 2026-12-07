@@ -1,13 +1,31 @@
 # Landing Migration Map
 
-This document records how earlier landing page models map to the current data-driven architecture. The landing page has gone through three models:
+This document records how earlier landing page models map to the current architecture, in which there is no separate landing page any more. The landing page has gone through these models:
 
 1. **Legacy:** all content in `data/landing.yml`.
 2. **Quarto-first:** static content written directly in `_sections/*.qmd`, with only the instance links generated from `data/instances.yml` and `data/ui.yml`.
 3. **Data-driven:** all content in `data/*.yml`, with the same data model as the training instances. `_sections/*.qmd` are only shells that include generated fragments.
-4. **One training instance on main (current):** the data-driven landing page moved to the `landing/` folder on `main`, the training instances moved from `release-YYMM` branches to the main folder of `main`, and only that one, current, training instance is published. The landing page has no list of training instances any more.
+4. **One training instance on main:** the data-driven landing page moved to the `landing/` folder on `main`, the training instances moved from `release-YYMM` branches to the main folder of `main`, and only that one, current, training instance was published, at `/YYYYMM/`.
+5. **No landing page (current):** the landing page is merged into the training instance, which is published at the root of the website.
 
-It is retained as a reference for developers maintaining or migrating the template. For the current architecture, validation and deployment model, see the [Landing Page Maintenance Runbook](landing-runbook.md).
+It is retained as a reference for developers maintaining or migrating the template. For the current architecture, validation and deployment model, see [`docs/_developer-SPEC.md`](../_developer-SPEC.md).
+
+## Landing page merged into the training website
+
+The landing page only described the training as a whole and linked to the one training instance, so it is merged into the training instance. The website is the training instance, published at the root of the GitHub Pages address.
+
+| Landing page | Training website | Notes |
+|---|---|---|
+| `landing/data/course.yml`: title, subtitle, description, learning outcomes, keywords | `data/course.yml`: the same fields | Shown on the overview and Syllabus pages |
+| `landing/data/course.yml`: `topics` ("Topics covered" card) | `data/course.yml`: `topics` | Shown on the Syllabus page, under "Topics covered" |
+| `landing/data/team.yml`: founders and contributors | `data/team.yml`: roles `Founder` and `Contributor` | Shown on the Team page; founders are listed first |
+| `landing/data/website.yml`: hero logos, labels, footer | `data/website.yml`: navbar logos and footer | The hero buttons are gone: the overview page is the start page |
+| `landing/` folder, `scripts/generate_landing.py`, `scripts/preview_landing.py`, `scripts/renderers/landing.py` | Removed | |
+| `.github/workflows/deploy-landing.yml` and `deploy-instance.yml` | `.github/workflows/deploy.yml` | Publishes `_site/` to the root of `gh-pages`, removing the landing page and instance folders |
+| `.github/workflows/validate-landing.yml` | `.github/workflows/validate.yml` | |
+| Training instance at `/YYYYMM/` | The website at `/` | `website.instance` is only used as the version |
+
+To migrate: copy `topics` and the founders from `landing/data/` into `data/course.yml` and `data/team.yml`, delete the `landing/` folder and the files listed above, and replace the workflows with those of the current template.
 
 ## Branches to one training instance on main
 

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import pytest
 
-import scripts.generate_landing  # noqa: F401  (puts scripts/ on the path)
 from renderers import fair
 from validators import validate_website
 

@@ -2,9 +2,10 @@
 
 import pytest
 
-import scripts.generate_landing  # noqa: F401  (sets up the import path)
-from scripts.generate_landing import ValidationError, _check_subjects
-from scripts.renderers.fair import _schema_subject, subjects
+from validators import _check_subjects
+from renderers.fair import _schema_subject, subjects
+
+ValidationError = ValueError
 
 
 EDAM = {"name": "Data visualisation", "url": "http://edamontology.org/topic_0092"}

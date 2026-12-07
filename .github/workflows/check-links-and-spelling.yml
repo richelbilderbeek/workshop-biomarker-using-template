@@ -1,11 +1,10 @@
 # Check the links and the spelling of your training website.
 #
 # Once a week, this:
-#   - checks every link on your published website (the landing page and
-#     the training instance), including links to other websites;
+#   - checks every link on your published website, including links to
+#     other websites;
 #   - checks the spelling of your own files on main: the data files,
-#     the pages, the materials and the instructor notes of the training
-#     instance, and the data files of the landing page.
+#     the pages, the materials and the instructor notes.
 #
 # When it finds something, it opens an issue in your repository with a
 # list of what to fix. Each week, it updates that same issue, and it
@@ -100,7 +99,7 @@ jobs:
 
           # Only the files you write yourself: no scripts, no generated
           # files, no images.
-          files=$(ls -d data content instructors README.md ./*.qmd landing/data landing/index.qmd 2>/dev/null || true)
+          files=$(ls -d data content instructors README.md ./*.qmd 2>/dev/null || true)
 
           if [ -n "$files" ]; then
             codespell $ignore \

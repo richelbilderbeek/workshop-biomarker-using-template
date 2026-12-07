@@ -15,6 +15,7 @@ ORCID_PATTERN = r"^(https://orcid\.org/)?\d{4}-\d{4}-\d{4}-\d{3}[\dX]$"
 EDAM_SHORT_CODE = r"^(topic|operation|data|format)_\d{4}$"
 
 ALLOWED_ROLES = {
+    "Founder",
     "Training lead",
     "Instructor",
     "Contributor",
@@ -391,7 +392,7 @@ def validate_team(team):
             raise ValueError(
                 f"Team member '{member_name}' "
                 f"has invalid role(s): {invalid}. "
-                "Allowed roles are: Training lead, "
+                "Allowed roles are: Founder, Training lead, "
                 "Instructor, Contributor"
             )
 

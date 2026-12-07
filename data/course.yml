@@ -143,6 +143,14 @@ course:
     - "Keyword 2"
     - "Keyword 3"
 
+  # The main topics of the training, as short phrases (optional).
+  # Shown on the Syllabus page, under "Topics covered". Leave the
+  # list empty, [], to leave the section out.
+  topics:
+    - "Topic 1"
+    - "Topic 2"
+    - "Topic 3"
+
   # --------------------------------------------------
   # Examination and assessment
   # --------------------------------------------------
@@ -231,8 +239,7 @@ course:
     # each term has its own web address.
     #
     # Subjects are not shown on the website. They are added to the
-    # Bioschemas markup and to Zenodo. Use the same subjects on
-    # the landing page (landing/data/course.yml) and here.
+    # Bioschemas markup and to Zenodo.
     #
     # For example:
     #
@@ -251,8 +258,7 @@ course:
     # The DOI of the training as a whole (the "Cite all versions" DOI
     # on Zenodo). It stays the same for every training instance. Add
     # it after your very first release, and keep it when you start a
-    # new training instance. Use the same value as reuse.doi in
-    # landing/data/course.yml.
+    # new training instance.
     doi: ""
 
     # The DOI of this training instance. Add it after you publish

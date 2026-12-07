@@ -25,6 +25,7 @@ team:
     # - affiliation
   
   # Allowed roles:
+    # - Founder: started the training, and shaped it as a whole
     # - Training lead
     # - Instructor
     # - Contributor
@@ -38,7 +39,8 @@ team:
   # On the overview page, up to two team members are shown:
     # 1. Training leads first.
     # 2. Instructors fill any remaining places.
-    # 3. Contributors are not shown in the homepage preview.
+    # 3. Founders and contributors are not shown in the homepage
+    #    preview. All roles are shown on the Team page.
 
   # Optional fields for team members:
     # - job_title
@@ -79,6 +81,33 @@ team:
 
   members:
   
+    # --------------------------------------------------
+    # Founders
+    # --------------------------------------------------
+    #
+    # Founders started the training, and shaped it as a whole.
+    # They are listed first on the Team page. A founder who also
+    # teaches this time can have more roles, for example:
+    #   roles:
+    #     - Founder
+    #     - Training lead
+    #
+    # Delete this entry if your training has no founders to list.
+
+    - given_names: "Firstname0"
+      family_names: "Lastname0"
+      roles:
+        - Founder
+      job_title: "Job Title"
+      affiliation: "Institution or organisation"
+      email: ""
+      course_contact: false
+      bio: >
+        Provide a 1-to-2-sentence biography describing this person's
+        role in starting and shaping the training.
+      image: "img/photos/team-photo.jpeg"
+      citation_author: true
+
     # --------------------------------------------------
     # Training leads
     # --------------------------------------------------
