@@ -6,9 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Training subtitle">
 
-<title>Training title</title>
+<title>Overview</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -24,33 +23,64 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="index_files/libs/clipboard/clipboard.min.js"></script>
-<script src="index_files/libs/quarto-html/quarto.js"></script>
-<script src="index_files/libs/quarto-html/popper.min.js"></script>
-<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
-<script src="index_files/libs/quarto-html/anchor.min.js"></script>
-<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="index_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
-<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="index_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./img/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit"
+  }
+}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org/",
   "@type": "Course",
-  "@id": "https://scilifelab.github.io/workshop-biomarker-using-template/#course",
+  "@id": "https://richelbilderbeek.github.io/workshop-biomarker-using-template/#course",
   "http://purl.org/dc/terms/conformsTo": {
     "@id": "https://bioschemas.org/profiles/Course/1.0-RELEASE"
   },
   "name": "Training title",
-  "description": "Description of the content of the training. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer pharetra vehicula est non feugiat. Maecenas nec cursus eros, at consectetur enim. Ut tincidunt eros ipsum, ut tempor tortor eleifend eu. Aliquam hendrerit dui tristique felis faucibus semper. Integer placerat, mauris id tempus ultricies, felis magna ultricies risus, nec ullamcorper nisi justo ut mi. Duis scelerisque molestie sollicitudin.",
-  "keywords": "Keyword 1, Keyword 2, Keyword 3, Keyword 4",
-  "url": "https://scilifelab.github.io/workshop-biomarker-using-template/",
+  "description": "Provide a short description of the training, including its main topic, purpose, or focus.",
+  "keywords": "Keyword 1, Keyword 2, Keyword 3",
+  "url": "https://richelbilderbeek.github.io/workshop-biomarker-using-template/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
+  "educationalLevel": "Beginner / Intermediate / Advanced",
   "teaches": [
-    "Learning outcome 1",
-    "Learning outcome 2",
-    "Learning outcome 3"
+    "Add a learning outcome",
+    "Add another learning outcome",
+    "Add another learning outcome"
+  ],
+  "coursePrerequisites": [
+    "Describe a required knowledge prerequisite",
+    "Add another knowledge prerequisite",
+    "Describe a required technical prerequisite",
+    "Add another technical prerequisite"
   ],
   "audience": {
     "@type": "Audience",
@@ -60,12 +90,26 @@ ul.task-list li input[type="checkbox"] {
     {
       "@type": "Organization",
       "name": "Name of organizing institution"
+    },
+    {
+      "@type": "Organization",
+      "name": "Add another organizing institution"
     }
   ],
   "creator": [
     {
       "@type": "Person",
+      "name": "Firstname0 Lastname0",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Institution or organisation"
+      }
+    },
+    {
+      "@type": "Person",
       "name": "Firstname1 Lastname1",
+      "@id": "https://orcid.org/0000-0000-0000-0000",
+      "identifier": "https://orcid.org/0000-0000-0000-0000",
       "affiliation": {
         "@type": "Organization",
         "name": "Institution or organisation"
@@ -86,21 +130,70 @@ ul.task-list li input[type="checkbox"] {
         "@type": "Organization",
         "name": "Institution or organisation"
       }
-    },
-    {
-      "@type": "Person",
-      "name": "Firstname4 Lastname4",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "Institution or organisation"
-      }
     }
   ],
-  "inLanguage": "en"
+  "hasCourseInstance": [
+    {
+      "@type": "CourseInstance",
+      "@id": "https://richelbilderbeek.github.io/workshop-biomarker-using-template/#course-instance",
+      "http://purl.org/dc/terms/conformsTo": {
+        "@id": "https://bioschemas.org/profiles/CourseInstance/1.0-RELEASE"
+      },
+      "courseMode": "Online / In-person / Hybrid",
+      "location": "Venue name or online",
+      "startDate": "2026-01-01",
+      "endDate": "2026-01-02",
+      "inLanguage": "Language the training is provided in",
+      "instructor": [
+        {
+          "@type": "Person",
+          "name": "Firstname1 Lastname1",
+          "@id": "https://orcid.org/0000-0000-0000-0000",
+          "identifier": "https://orcid.org/0000-0000-0000-0000",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "Institution or organisation"
+          }
+        },
+        {
+          "@type": "Person",
+          "name": "Firstname2 Lastname2",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "Institution or organisation"
+          }
+        },
+        {
+          "@type": "Person",
+          "name": "Firstname3 Lastname3",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "Institution or organisation"
+          }
+        }
+      ],
+      "organizer": [
+        {
+          "@type": "Organization",
+          "name": "Name of organizing institution"
+        },
+        {
+          "@type": "Organization",
+          "name": "Add another organizing institution"
+        }
+      ],
+      "funder": [
+        {
+          "@type": "Organization",
+          "name": "Name of funding organisation"
+        }
+      ],
+      "url": "https://richelbilderbeek.github.io/workshop-biomarker-using-template/"
+    }
+  ]
 }
 </script>
-<link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script src="js/schedule.js"></script>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -108,143 +201,402 @@ ul.task-list li input[type="checkbox"] {
 
 <body>
 
-<div id="quarto-content" class="page-columns page-rows-contents page-layout-full">
-
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
 <main class="content column-page" id="quarto-document-content">
 
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Overview</h1>
+</div>
 
 
-<div class="landing-shell">
-<div class="hero">
-<div class="hero__brand">
-<div class="hero__brand-item">
-<p><img src="img/logos/scilifelab-neg.png" alt="SciLifeLab" class="hero__partner-logo" style="--logo-height: 56px;"></p>
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<div class="course-shell">
+<div class="course-navbar">
+<div class="course-navbar-layout">
+<div class="course-navbar-content">
+<div class="course-navbar-title">
+<h1>
+Training title
+</h1>
 </div>
-</div>
-<div class="hero__copy">
-<div class="hero__title">
-<p>Training title</p>
-</div>
-<div class="hero__subtitle">
-<p>Training subtitle</p>
-</div>
-</div>
-<div class="hero__actions">
-<ul>
-<li><a href="./202705/" class="hero-cta hero-cta--primary">Take me to the current instance</a></li>
-<li><a href="https://registration.example.com" class="hero-cta hero-cta--secondary">Register now</a></li>
-</ul>
-</div>
-</div>
-<div class="cards-grid cards-grid--top">
-<div class="info-card info-card--course-content">
-<div class="info-card__header">
-<span class="info-card__icon" aria-hidden="true"> <img src="img/icons/book-stack.svg" alt="" class="info-card__icon-img"> </span>
-<h2 class="info-card__heading anchored">
-Training content
-</h2>
-</div>
-<div class="card-copy">
-<p>Description of the content of the training.</p>
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer pharetra vehicula est non feugiat. Maecenas nec cursus eros, at consectetur enim. Ut tincidunt eros ipsum, ut tempor tortor eleifend eu.</p>
-<p>Aliquam hendrerit dui tristique felis faucibus semper. Integer placerat, mauris id tempus ultricies, felis magna ultricies risus, nec ullamcorper nisi justo ut mi. Duis scelerisque molestie sollicitudin.</p>
-</div>
-</div>
-<div class="info-card info-card--learning-outcomes">
-<div class="info-card__header">
-<span class="info-card__icon" aria-hidden="true"> <img src="img/icons/target.svg" alt="" class="info-card__icon-img"> </span>
-<h2 class="info-card__heading anchored">
-Learning outcomes
-</h2>
-</div>
-<div class="card-copy">
-<ol type="1">
-<li>Learning outcome 1</li>
-<li>Learning outcome 2</li>
-<li>Learning outcome 3</li>
-</ol>
-</div>
-</div>
-<div class="info-card info-card--keywords">
-<div class="info-card__header">
-<span class="info-card__icon" aria-hidden="true"> <img src="img/icons/tag.svg" alt="" class="info-card__icon-img"> </span>
-<h2 class="info-card__heading anchored">
-Keywords
-</h2>
-</div>
-<div class="card-copy">
-<ul>
-<li>Keyword 1</li>
-<li>Keyword 2</li>
-<li>Keyword 3</li>
-<li>Keyword 4</li>
-</ul>
-</div>
-</div>
-<div class="info-card info-card--topics-covered">
-<div class="info-card__header">
-<span class="info-card__icon" aria-hidden="true"> <img src="img/icons/lightbulb.svg" alt="" class="info-card__icon-img"> </span>
-<h2 class="info-card__heading anchored">
-Topics covered
-</h2>
-</div>
-<div class="card-copy">
-<ul>
-<li>Topic 1</li>
-<li>Topic 2</li>
-<li>Topic 3</li>
-<li>Topic 4</li>
-</ul>
+<div class="course-navbar-menu">
+<div class="course-navbar-links">
+<a class="course-navbar-link" href="index.html" data-page="index.qmd">Overview</a> <a class="course-navbar-link" href="content/index.html" data-page="content/index.qmd">Content</a> <a class="course-navbar-link" href="schedule.html" data-page="schedule.qmd">Schedule</a>
+<div class="course-navbar-dropdown">
+<button class="course-navbar-link course-navbar-dropdown-toggle" type="button" aria-haspopup="true">
+Information<i class="bi bi-chevron-down course-navbar-dropdown-icon"></i>
+</button>
+<div class="course-navbar-dropdown-menu">
+<p><a class="course-navbar-dropdown-link" href="preparation.html" data-page="preparation.qmd">Preparation</a> <a class="course-navbar-dropdown-link" href="practicalities.html" data-page="practicalities.qmd">Practicalities</a> <a class="course-navbar-dropdown-link" href="announcements.html" data-page="announcements.qmd">Announcements</a> <a class="course-navbar-dropdown-link" href="resources.html" data-page="resources.qmd">Resources</a> <a class="course-navbar-dropdown-link" href="team.html" data-page="team.qmd">Team</a> <a class="course-navbar-dropdown-link" href="syllabus.html" data-page="syllabus.qmd">Syllabus</a> <a class="course-navbar-dropdown-link" href="faq.html" data-page="faq.qmd">FAQ</a></p>
 </div>
 </div>
 </div>
-<div class="cards-grid cards-grid--bottom">
-<div class="info-card info-card--founders">
-<div class="info-card__header">
-<span class="info-card__icon" aria-hidden="true"> <img src="img/icons/person.svg" alt="" class="info-card__icon-img"> </span>
-<h2 class="info-card__heading anchored">
-Founders
-</h2>
-</div>
-<div class="people-list">
-<ul>
-<li>Firstname1 Lastname1</li>
-<li>Firstname2 Lastname2</li>
-</ul>
 </div>
 </div>
-<div class="info-card info-card--contributors">
-<div class="info-card__header">
-<span class="info-card__icon" aria-hidden="true"> <img src="img/icons/group.svg" alt="" class="info-card__icon-img"> </span>
-<h2 class="info-card__heading anchored">
-Contributors
-</h2>
+<div class="course-navbar-brand">
+<p><img src="img/scilifelab-logo-full-neg.png" alt="SciLifeLab" class="course-navbar-logo course-navbar-logo-full" style="height: 46px; width: auto;"> <img src="img/scilifelab-logo-neg.png" alt="" class="course-navbar-logo course-navbar-logo-symbol" style="height: 46px; width: auto;"></p>
 </div>
-<div class="people-list">
-<ul>
-<li>Firstname3 Lastname3</li>
-<li>Firstname4 Lastname4</li>
-</ul>
+</div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const currentPage =
+        window.location.pathname.split("/").pop() || "index.html";
+
+    document.querySelectorAll("[data-page]").forEach(function (link) {
+        const page = link.dataset.page;
+
+        if (!page) {
+            return;
+        }
+
+        const expectedPage = page.replace(".qmd", ".html");
+
+        if (expectedPage !== currentPage) {
+            return;
+        }
+
+        if (link.classList.contains("course-navbar-dropdown-link")) {
+            link.classList.add("course-navbar-dropdown-link-active");
+        } else {
+            link.classList.add("course-navbar-link-active");
+        }
+    });
+});
+</script>
+<script>
+(function () {
+  var training = "Training title";
+
+  function apply() {
+    var path = window.location.pathname;
+    if (path.slice(-1) === "/") {
+      path += "index.html";
+    }
+
+    // The navigation link whose page this is. The longest match wins,
+    // so content/index.html is not taken for the overview page.
+    var best = null;
+    document.querySelectorAll("[data-page]").forEach(function (link) {
+      var target = "/" + link.dataset.page.replace(/\.qmd$/, ".html");
+      if (path.slice(-target.length) === target &&
+          (!best || target.length > best.target.length)) {
+        best = { target: target, label: link.textContent.trim() };
+      }
+    });
+
+    var page;
+    if (best && best.target === "/index.html") {
+      page = "";
+    } else if (best) {
+      page = best.label;
+    } else {
+      page = document.title.split(" \u2013 ")[0].trim();
+    }
+
+    document.title = page && page !== training
+      ? page + " \u2013 " + training
+      : training;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", apply);
+  } else {
+    apply();
+  }
+})();
+</script>
+<div class="course-welcome">
+<div class="course-welcome-layout">
+<section id="training-title" class="level1 course-welcome-text">
+<h1>Training title</h1>
+<div class="course-welcome-meta">
+<p><span class="course-welcome-item"> <i class="bi bi-calendar2-event"></i> 01 Jan 2026 – 02 Jan 2026 </span></p>
+<p><span class="course-welcome-item"> <i class="bi bi-geo-alt"></i> Venue name or online </span></p>
+</div>
+<section id="welcome-to-the-training" class="level2">
+<h2 data-anchor-id="welcome-to-the-training">Welcome to the training</h2>
+<p>Use this section to introduce the training. Briefly describe what participants will learn, what they can expect, and what they will find on this website.</p>
+</section>
+</section>
+<div class="course-welcome-image">
+<p><img src="img/welcome-graphic-placeholder.svg" alt="Welcome illustration" class="course-welcome-graphic"></p>
+</div>
+</div>
+</div>
+<div class="course-registration-switch" data-opening="2026-01-01" data-closing="2026-12-31">
+<div data-registration-state="before" hidden="">
+<div class="course-registration">
+<div class="course-registration-content">
+<div class="course-registration-title">
+<p>Registration opens soon</p>
+</div>
+<div class="course-registration-message">
+<p>Registration for this training opens on 1 January 2026.</p>
+</div>
+</div>
+</div>
+</div>
+<div data-registration-state="open">
+<div class="course-registration">
+<div class="course-registration-content">
+<div class="course-registration-title">
+<p>Registration is open</p>
+</div>
+<div class="course-registration-deadline">
+Register by 31 December 2026.
+</div>
+<div class="course-registration-fee">
+Cost: amount SEK
+</div>
+<div class="course-registration-note">
+<p>Provide information on whether the training cost differs depending on the participant’s institution.</p>
+</div>
+</div>
+<p><a class="course-registration-button" href="https://registration.example.com"> Register for this training → </a></p>
+</div>
+</div>
+<div data-registration-state="closed" hidden="">
+<div class="course-registration">
+<div class="course-registration-content">
+<div class="course-registration-title">
+<p>Registration is closed</p>
+</div>
+<div class="course-registration-message">
+<p>Registration for this training is now closed.</p>
+</div>
+<div class="course-registration-note">
+<p>For questions or more information, please contact the training team.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+(function () {
+  var banner = document.currentScript.previousElementSibling;
+  if (!banner || !banner.dataset.opening) {
+    return;
+  }
+
+  var now = new Date();
+  var today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0")
+  ].join("-");
+
+  var opening = banner.dataset.opening;
+  var closing = banner.dataset.closing;
+  var state =
+    today < opening ? "before" :
+    (!closing || today <= closing) ? "open" :
+    "closed";
+
+  banner.querySelectorAll("[data-registration-state]").forEach(function (part) {
+    part.hidden = part.dataset.registrationState !== state;
+  });
+})();
+</script>
+<div class="course-upcoming-section">
+<div class="course-section-label">
+<p>NEXT UP</p>
+</div>
+<div class="course-upcoming" data-events="[{&quot;title&quot;: &quot;How to structure a page&quot;, &quot;type&quot;: &quot;lecture&quot;, &quot;group&quot;: &quot;Day 1&quot;, &quot;start&quot;: &quot;2026-09-30T09:00:00&quot;, &quot;end&quot;: &quot;2026-09-30T09:45:00&quot;, &quot;location&quot;: &quot;SciLifeLab Solna&quot;, &quot;people&quot;: [&quot;Jane Doe&quot;], &quot;content&quot;: &quot;content/module-1/introduction.html&quot;}, {&quot;title&quot;: &quot;Headings and text&quot;, &quot;type&quot;: &quot;lecture&quot;, &quot;group&quot;: &quot;Day 1&quot;, &quot;start&quot;: &quot;2026-09-30T10:00:00&quot;, &quot;end&quot;: &quot;2026-09-30T11:00:00&quot;, &quot;location&quot;: &quot;Lecture Hall A&quot;, &quot;people&quot;: [&quot;John Smith&quot;], &quot;content&quot;: &quot;content/module-1/headings-and-text.html&quot;}, {&quot;title&quot;: &quot;Coffee Break&quot;, &quot;type&quot;: &quot;break&quot;, &quot;group&quot;: &quot;Day 1&quot;, &quot;start&quot;: &quot;2026-09-30T11:00:00&quot;, &quot;end&quot;: &quot;2026-09-30T11:30:00&quot;, &quot;location&quot;: &quot;&quot;, &quot;people&quot;: [], &quot;content&quot;: &quot;&quot;}, {&quot;title&quot;: &quot;Lists and tables&quot;, &quot;type&quot;: &quot;practical&quot;, &quot;group&quot;: &quot;Day 1&quot;, &quot;start&quot;: &quot;2026-09-30T11:30:00&quot;, &quot;end&quot;: &quot;2026-09-30T13:00:00&quot;, &quot;location&quot;: &quot;Computer Lab&quot;, &quot;people&quot;: [&quot;Jane Doe&quot;, &quot;Alex Johnson&quot;], &quot;content&quot;: &quot;content/module-1/lists-and-tables.html&quot;}, {&quot;title&quot;: &quot;Lunch&quot;, &quot;type&quot;: &quot;break&quot;, &quot;group&quot;: &quot;Day 1&quot;, &quot;start&quot;: &quot;2026-09-30T13:00:00&quot;, &quot;end&quot;: &quot;2026-09-30T14:00:00&quot;, &quot;location&quot;: &quot;SciLifeLab Caf\u00e9&quot;, &quot;people&quot;: [], &quot;content&quot;: &quot;&quot;}, {&quot;title&quot;: &quot;Other content elements&quot;, &quot;type&quot;: &quot;discussion&quot;, &quot;group&quot;: &quot;Day 1&quot;, &quot;start&quot;: &quot;2026-09-30T14:00:00&quot;, &quot;end&quot;: &quot;2026-09-30T15:00:00&quot;, &quot;location&quot;: &quot;Seminar Room 2&quot;, &quot;people&quot;: [&quot;John Smith&quot;], &quot;content&quot;: &quot;content/module-1/other-content-elements.html&quot;}, {&quot;title&quot;: &quot;How to highlight information&quot;, &quot;type&quot;: &quot;lecture&quot;, &quot;group&quot;: &quot;Day 2&quot;, &quot;start&quot;: &quot;2026-10-01T09:00:00&quot;, &quot;end&quot;: &quot;2026-10-01T10:30:00&quot;, &quot;location&quot;: &quot;Lecture Hall A&quot;, &quot;people&quot;: [&quot;Maria Andersson&quot;], &quot;content&quot;: &quot;content/module-2/introduction.html&quot;}, {&quot;title&quot;: &quot;Callout boxes&quot;, &quot;type&quot;: &quot;practical&quot;, &quot;group&quot;: &quot;Day 2&quot;, &quot;start&quot;: &quot;2026-10-01T10:45:00&quot;, &quot;end&quot;: &quot;2026-10-01T12:30:00&quot;, &quot;location&quot;: &quot;Computer Lab&quot;, &quot;people&quot;: [&quot;Maria Andersson&quot;, &quot;Alex Johnson&quot;], &quot;content&quot;: &quot;content/module-2/callout-boxes.html&quot;}, {&quot;title&quot;: &quot;Collapsible callout boxes&quot;, &quot;type&quot;: &quot;discussion&quot;, &quot;group&quot;: &quot;Day 2&quot;, &quot;start&quot;: &quot;2026-10-01T14:00:00&quot;, &quot;end&quot;: &quot;2026-10-01T15:00:00&quot;, &quot;location&quot;: &quot;Auditorium&quot;, &quot;people&quot;: [&quot;Sarah Wilson&quot;], &quot;content&quot;: &quot;content/module-2/collapsible-boxes.html&quot;}, {&quot;title&quot;: &quot;How to add media and interactive elements&quot;, &quot;type&quot;: &quot;group-work&quot;, &quot;group&quot;: &quot;Day 3&quot;, &quot;start&quot;: &quot;2026-10-02T09:00:00&quot;, &quot;end&quot;: &quot;2026-10-02T12:00:00&quot;, &quot;location&quot;: &quot;&quot;, &quot;people&quot;: [], &quot;content&quot;: &quot;content/module-3/introduction.html&quot;}, {&quot;title&quot;: &quot;Links&quot;, &quot;type&quot;: &quot;presentation&quot;, &quot;group&quot;: &quot;Day 3&quot;, &quot;start&quot;: &quot;2026-10-02T13:00:00&quot;, &quot;end&quot;: &quot;2026-10-02T15:30:00&quot;, &quot;location&quot;: &quot;Auditorium&quot;, &quot;people&quot;: [&quot;Jane Doe&quot;], &quot;content&quot;: &quot;content/module-3/links.html&quot;}, {&quot;title&quot;: &quot;Images, presentations and videos&quot;, &quot;type&quot;: &quot;workshop&quot;, &quot;group&quot;: &quot;Day 4&quot;, &quot;start&quot;: &quot;2026-11-01T10:00:00&quot;, &quot;end&quot;: &quot;2026-11-01T12:00:00&quot;, &quot;location&quot;: &quot;Online&quot;, &quot;people&quot;: [&quot;John Smith&quot;], &quot;content&quot;: &quot;content/module-3/images-presentations-videos.html&quot;}, {&quot;title&quot;: &quot;Course Assessment&quot;, &quot;type&quot;: &quot;assessment&quot;, &quot;group&quot;: &quot;Day 4&quot;, &quot;start&quot;: &quot;2026-11-01T13:00:00&quot;, &quot;end&quot;: &quot;2026-11-01T15:00:00&quot;, &quot;location&quot;: &quot;Online&quot;, &quot;people&quot;: [], &quot;content&quot;: &quot;&quot;}, {&quot;title&quot;: &quot;Final Course Meeting&quot;, &quot;type&quot;: &quot;consultation&quot;, &quot;group&quot;: &quot;Follow up&quot;, &quot;start&quot;: &quot;2026-12-03T14:00:00&quot;, &quot;end&quot;: &quot;2026-12-03T15:00:00&quot;, &quot;location&quot;: &quot;SciLifeLab Solna&quot;, &quot;people&quot;: [&quot;Jane Doe&quot;, &quot;Maria Andersson&quot;], &quot;content&quot;: &quot;&quot;}]">
+<div class="course-upcoming-card">
+<div class="course-upcoming-day">
+<div class="course-upcoming-weekday">
+
+</div>
+<div class="course-upcoming-date">
+
+</div>
+<div class="course-upcoming-month">
+
+</div>
+</div>
+<div class="course-upcoming-details">
+<div class="course-upcoming-top">
+<p><span class="course-upcoming-time"></span> <span class="course-upcoming-type"></span></p>
+</div>
+<h3 class="course-upcoming-title">
+</h3>
+<div class="course-upcoming-speaker">
+
+</div>
+<div class="course-upcoming-location">
+
+</div>
+</div>
+<div class="course-upcoming-status">
+<div class="course-upcoming-countdown">
+
+</div>
+<p><a class="course-upcoming-link course-text-link" href="./schedule.html"> Full schedule → </a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="course-links">
+<div class="course-section-label">
+<p>QUICK LINKS</p>
+</div>
+<div class="course-links-grid">
+<div class="course-link-card">
+<p><i class="bi bi-folder course-link-icon"></i></p>
+<div class="course-link-content">
+<h3>
+Content
+</h3>
+<p>
+Modules, slides and exercises
+</p>
+<p><a class="course-text-link" href="./content/index.html"> View content → </a></p>
+</div>
+</div>
+<div class="course-link-card">
+<p><i class="bi bi-journal-text course-link-icon"></i></p>
+<div class="course-link-content">
+<h3>
+Syllabus
+</h3>
+<p>
+Description, learning outcomes and prerequisites
+</p>
+<p><a class="course-text-link" href="./syllabus.html"> View syllabus → </a></p>
+</div>
+</div>
+<div class="course-link-card">
+<p><i class="bi bi-calendar2-event course-link-icon"></i></p>
+<div class="course-link-content">
+<h3>
+Schedule
+</h3>
+<p>
+Programme, sessions and timings
+</p>
+<p><a class="course-text-link" href="./schedule.html"> View schedule → </a></p>
+</div>
+</div>
+<div class="course-link-card">
+<p><i class="bi bi-geo-alt course-link-icon"></i></p>
+<div class="course-link-content">
+<h3>
+Practicalities
+</h3>
+<p>
+Venue, travel, accommodation and other practical information
+</p>
+<p><a class="course-text-link" href="./practicalities.html"> View practicalities → </a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="course-home-bottom">
+<div class="course-announcements">
+<div class="course-announcements-content">
+<div class="course-section-label">
+<p>ANNOUNCEMENTS</p>
+</div>
+<div class="course-announcement">
+<div class="course-announcement-date">
+3 January
+</div>
+<h3 class="course-announcement-title">
+Announcement title
+</h3>
+<p>
+Provide a short update or important information for participants.
+</p>
+</div>
+<div class="course-announcement">
+<div class="course-announcement-date">
+2 January
+</div>
+<h3 class="course-announcement-title">
+Announcement title
+</h3>
+<p>
+Provide a short update or important information for participants.
+</p>
+</div>
+<p><a class="course-announcements-link course-text-link" href="./announcements.html">View all announcements →</a></p>
+</div>
+</div>
+<div class="course-team">
+<div class="course-team-content">
+<div class="course-section-label">
+<p>TEAM</p>
+</div>
+<div class="course-team-member">
+<p><img class="course-team-photo" src="img/photos/team-photo.jpeg" alt="Firstname1 Lastname1"></p>
+<div class="course-team-details">
+<div class="course-team-name">
+<p>Firstname1 Lastname1</p>
+</div>
+<div class="course-team-role">
+<p>Training lead</p>
+</div>
+<div class="course-team-affiliation">
+<p>Institution or organisation</p>
+</div>
+</div>
+</div>
+<div class="course-team-member">
+<p><img class="course-team-photo" src="img/photos/team-photo.jpeg" alt="Firstname2 Lastname2"></p>
+<div class="course-team-details">
+<div class="course-team-name">
+<p>Firstname2 Lastname2</p>
+</div>
+<div class="course-team-role">
+<p>Training lead</p>
+</div>
+<div class="course-team-affiliation">
+<p>Institution or organisation</p>
+</div>
+</div>
+</div>
+<p><a class="course-team-link course-text-link" href="./team.html"></a></p><a class="course-team-link course-text-link" href="./team.html">
+<p>View full team →</p>
+</a><p><a class="course-team-link course-text-link" href="./team.html"></a></p>
 </div>
 </div>
 </div>
 <div class="landing-footer">
 <div class="landing-footer__meta">
 <p>
-By Name of organizing institution. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+By Name of organizing institution and Add another organizing institution. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
 </p>
 <p>
-This website was built using the <a href="https://github.com/richelbilderbeek/scilifelab-training-template">SciLifeLab Training Webpage Template</a> and is hosted on GitHub Pages.
+This website was built using the <a href="https://github.com/richelbilderbeek/simpler-scilifelab-training-template">SciLifeLab Training Webpage Template</a> and is hosted on GitHub Pages.
 </p>
 </div>
 <div class="landing-footer__actions">
-<a href="https://github.com/SciLifeLab/workshop-biomarker-using-template" class="landing-footer__image-link"><img src="img/logos/github-neg.png" alt="GitHub repository" class="landing-footer__image"></a>
+<a href="https://github.com/richelbilderbeek/workshop-biomarker-using-template" class="landing-footer__image-link"><img src="img/github-neg.png" alt="GitHub repository" class="landing-footer__image"></a>
 </div>
 </div>
 </div>
 
-</main>
-<!-- /main column -->
+
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {
@@ -265,13 +617,6 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }
   }
   toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
   const isCodeAnnotation = (el) => {
     for (const clz of el.classList) {
       if (clz.startsWith('code-annotation-')) {                     
