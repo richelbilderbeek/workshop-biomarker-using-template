@@ -2,7 +2,7 @@
 
 This document describes the technical architecture, data model, validation, generated files, FAIR metadata and deployment of the **training website**: the one training instance in the main folder of the repository.
 
-It is intended for developers and maintainers of the SciLifeLab Training Webpage Template. Instructions for training organisers are provided in the [User Guide](https://richelbilderbeek.github.io/scilifelab-training-template-user-guide/).
+It is intended for developers and maintainers of the SciLifeLab Training Webpage Template. Instructions for training organisers are provided in the [User Guide](https://richelbilderbeek.github.io/simpler-scilifelab-training-template-user-guide/).
 
 This document describes implemented behaviour, not planned functionality. For exact behaviour, the code in `scripts/` and the authored `.qmd` files is authoritative. Keep this document in sync when that code changes (see [section 17](#17-keeping-this-specification-current)).
 
@@ -600,7 +600,7 @@ Update this document when a change affects:
 
 ## 18. Related documentation
 
-- [User Guide](https://richelbilderbeek.github.io/scilifelab-training-template-user-guide/): instructions for training organisers.
+- [User Guide](https://richelbilderbeek.github.io/simpler-scilifelab-training-template-user-guide/): instructions for training organisers.
 - `docs/developer/landing-migration-map.md`: how earlier versions of the template, with a landing page and instance branches, map to this one.
 - `docs/_template-README.md`: README template for a training.
 - `CONTRIBUTING.md`: how to contribute to the training materials.

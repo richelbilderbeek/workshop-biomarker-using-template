@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   check:
-    if: github.repository == 'richelbilderbeek/scilifelab-training-template'
+    if: github.repository == 'richelbilderbeek/simpler-scilifelab-training-template'
     runs-on: ubuntu-latest
 
     steps:

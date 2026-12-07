@@ -308,7 +308,7 @@ website:
     built_with:
       text: "This website was built using the"
       template_name: "SciLifeLab Training Webpage Template"
-      template_url: "https://github.com/richelbilderbeek/scilifelab-training-template"
+      template_url: "https://github.com/richelbilderbeek/simpler-scilifelab-training-template"
       suffix: "and is hosted on GitHub Pages."
 
     # The icon that links to your GitHub repository.

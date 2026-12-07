@@ -2,7 +2,7 @@
 
 USER_GUIDE_URL = (
     "https://richelbilderbeek.github.io/"
-    "scilifelab-training-template-user-guide/"
+    "simpler-scilifelab-training-template-user-guide/"
 )
 
 

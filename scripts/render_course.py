@@ -299,7 +299,7 @@ def load_template_metadata():
 # the template's own scripts.
 DATA_CHECKS = {"validators.py", "loaders.py", "content.py", "navbar.py"}
 
-ISSUES_URL = "https://github.com/richelbilderbeek/scilifelab-training-template/issues"
+ISSUES_URL = "https://github.com/richelbilderbeek/simpler-scilifelab-training-template/issues"
 
 
 def _raised_in_data_check(error):

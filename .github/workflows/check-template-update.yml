@@ -24,12 +24,12 @@ permissions:
   issues: write
 
 env:
-  TEMPLATE_REPO: richelbilderbeek/scilifelab-training-template
+  TEMPLATE_REPO: richelbilderbeek/simpler-scilifelab-training-template
 
 jobs:
   check:
     # Not in the template repository itself.
-    if: github.repository != 'richelbilderbeek/scilifelab-training-template'
+    if: github.repository != 'richelbilderbeek/simpler-scilifelab-training-template'
     runs-on: ubuntu-latest
 
     steps:
