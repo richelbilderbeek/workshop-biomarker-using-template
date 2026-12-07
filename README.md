@@ -1,9 +1,9 @@
 <!-- generated:header -->
-# Biomarker Discovery
+# Training title
 
 [![Licence](https://img.shields.io/badge/licence-CC_BY_4.0-blue)](https://creativecommons.org/licenses/by/4.0/)
 
-*From theory to real world examples.*
+*Short subtitle describing the training.*
 
 Provide a short description of the training, including its main topic, purpose, or focus.
 <!-- /generated:header -->
