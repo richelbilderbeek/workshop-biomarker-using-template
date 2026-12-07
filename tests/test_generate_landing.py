@@ -76,8 +76,9 @@ def test_validate_labels_ignores_the_old_banner_title() -> None:
 
 
 def test_repository_instance_is_valid() -> None:
+    instance = gl.load_instance_website()["instance"]
     current = gl.current_instance(gl.load_instance_website())
-    assert current["instance_url"] == "./000000/"
+    assert current["instance_url"] == f"./{instance}/"
 
 
 def test_current_instance_links_to_its_folder() -> None:

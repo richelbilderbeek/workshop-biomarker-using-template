@@ -1,32 +1,31 @@
-# This file is generated automatically from the data files in _template/. Do not edit it by hand: edit the data files instead.
+# This file is generated automatically from the data files in data/. Do not edit it by hand: edit the data files instead.
 # Validate with: cffconvert --validate
 cff-version: 1.2.0
-message: If you use this software, please cite it as below.
-title: SciLifeLab Training Webpage Template
-abstract: A Quarto-based template for creating, publishing and maintaining FAIR, reusable training websites with GitHub Pages. A landing page lists all instances of a training, and each training instance has its own website with an overview, schedule, content pages, syllabus and information pages, generated from structured data files.
+message: If you use or reuse these training materials, please cite them as below.
+title: Training title
+abstract: Provide a short description of the training, including its main topic, purpose, or focus.
 authors:
-- family-names: Luijten
-  given-names: Ineke
-  affiliation: SciLifeLab Training Hub
-  orcid: https://orcid.org/0000-0001-5768-275X
-- family-names: Norgren
-  given-names: Nina
-  affiliation: SciLifeLab Training Hub
-  orcid: https://orcid.org/0000-0002-3823-1555
-- family-names: Panouris
-  given-names: Dimitris
-  affiliation: SciLifeLab Training Hub
-  orcid: https://orcid.org/0009-0005-2282-2982
+- family-names: Lastname1
+  given-names: Firstname1
+  affiliation: Institution or organisation
+  orcid: https://orcid.org/0000-0000-0000-0000
+- family-names: Lastname2
+  given-names: Firstname2
+  affiliation: Institution or organisation
+- family-names: Lastname3
+  given-names: Firstname3
+  affiliation: Institution or organisation
+contact:
+- family-names: Lastname1
+  given-names: Firstname1
+  affiliation: Institution or organisation
+  orcid: https://orcid.org/0000-0000-0000-0000
+  email: training.lead@example.org
 keywords:
-- training
-- training materials
-- course website
-- template
-- Quarto
-- GitHub Pages
-- FAIR
-- open educational resources
+- Keyword 1
+- Keyword 2
+- Keyword 3
 license: CC-BY-4.0
-url: https://scilifelab.github.io/workshop-biomarker-using-template/
+url: https://scilifelab.github.io/workshop-biomarker-using-template/202705/
 repository-code: https://github.com/SciLifeLab/workshop-biomarker-using-template
-version: 1.0.0-alpha
+version: '202705'

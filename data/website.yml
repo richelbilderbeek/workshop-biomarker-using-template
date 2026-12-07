@@ -20,7 +20,7 @@ website:
   # to false when you set up your first training instance: the banner
   # disappears.
 
-  template: true
+  template: false
 
   # ==================================================
   # Training instance
@@ -41,7 +41,7 @@ website:
   # you set up your training instance, and again each time you start
   # the next one.
 
-  instance: "000000"
+  instance: "202705"
 
   # ==================================================
   # Navbar

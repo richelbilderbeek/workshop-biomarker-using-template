@@ -21,7 +21,7 @@ website:
   # website.template to false in data/website.yml, for the training
   # instance.
 
-  template: true
+  template: false
 
   # ==================================================
   # Hero

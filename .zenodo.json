@@ -1,41 +1,46 @@
 {
-  "title": "SciLifeLab Training Webpage Template",
-  "upload_type": "software",
-  "description": "<p>A Quarto-based template for creating, publishing and maintaining FAIR, reusable training websites with GitHub Pages. A landing page lists all instances of a training, and each training instance has its own website with an overview, schedule, content pages, syllabus and information pages, generated from structured data files.</p>\n<p>Website: <a href=\"https://scilifelab.github.io/workshop-biomarker-using-template/\">https://scilifelab.github.io/workshop-biomarker-using-template/</a></p>",
+  "title": "Training title",
+  "upload_type": "lesson",
+  "description": "<p>Provide a short description of the training, including its main topic, purpose, or focus.</p>\n<p>Training dates: 2026-01-01 – 2026-01-02.</p>\n<p>Training website: <a href=\"https://scilifelab.github.io/workshop-biomarker-using-template/202705/\">https://scilifelab.github.io/workshop-biomarker-using-template/202705/</a></p>\n<p>Funded by: Name of funding organisation.</p>",
   "creators": [
     {
-      "name": "Luijten, Ineke",
-      "affiliation": "SciLifeLab Training Hub",
-      "orcid": "0000-0001-5768-275X"
+      "name": "Lastname1, Firstname1",
+      "affiliation": "Institution or organisation",
+      "orcid": "0000-0000-0000-0000"
     },
     {
-      "name": "Norgren, Nina",
-      "affiliation": "SciLifeLab Training Hub",
-      "orcid": "0000-0002-3823-1555"
+      "name": "Lastname2, Firstname2",
+      "affiliation": "Institution or organisation"
     },
     {
-      "name": "Panouris, Dimitris",
-      "affiliation": "SciLifeLab Training Hub",
-      "orcid": "0009-0005-2282-2982"
+      "name": "Lastname3, Firstname3",
+      "affiliation": "Institution or organisation"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Lastname4, Firstname4",
+      "affiliation": "Institution or organisation",
+      "orcid": "0000-0000-0000-0000",
+      "type": "ProjectMember"
+    },
+    {
+      "name": "Lastname5, Firstname5",
+      "affiliation": "Institution or organisation",
+      "type": "ProjectMember"
     }
   ],
   "keywords": [
-    "training",
-    "training materials",
-    "course website",
-    "template",
-    "Quarto",
-    "GitHub Pages",
-    "FAIR",
-    "open educational resources"
+    "Keyword 1",
+    "Keyword 2",
+    "Keyword 3"
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
-  "version": "1.0.0-alpha",
-  "language": "eng",
+  "version": "202705",
   "related_identifiers": [
     {
-      "identifier": "https://scilifelab.github.io/workshop-biomarker-using-template/",
+      "identifier": "https://scilifelab.github.io/workshop-biomarker-using-template/202705/",
       "relation": "isSupplementedBy",
       "resource_type": "other"
     }

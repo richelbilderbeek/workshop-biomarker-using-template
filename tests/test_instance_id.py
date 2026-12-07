@@ -37,8 +37,9 @@ def test_instance_id_without_data_file(tmp_path, monkeypatch):
     assert fair.instance_id() == ""
 
 
-def test_repository_example_instance():
-    assert fair.instance_id() == "000000"
+def test_repository_instance_is_valid():
+    # "000000" in the template itself, the year and month in a training.
+    assert len(fair.instance_id()) == 6
 
 
 def test_validator_requires_instance():
