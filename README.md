@@ -20,7 +20,7 @@ Everything on the `main` branch is published as the website.
 <!-- generated:course-information -->
 ## Training information
 
-- **Website:** <https://scilifelab.github.io/workshop-biomarker-using-template/202705/>
+- **Website:** <https://richelbilderbeek.github.io/workshop-biomarker-using-template/202705/>
 - **Dates:** 2026-01-01 – 2026-01-02
 - **Duration:** Number of days
 - **Mode:** Online / In-person / Hybrid
@@ -100,7 +100,7 @@ report a problem or suggest a change.
 
 If you use these materials, please cite them as:
 
-> Lastname1, F.; Lastname2, F.; Lastname3, F. Training title. Version 202705. https://scilifelab.github.io/workshop-biomarker-using-template/202705/
+> Lastname1, F.; Lastname2, F.; Lastname3, F. Training title. Version 202705. https://richelbilderbeek.github.io/workshop-biomarker-using-template/202705/
 
 Citation metadata is available in [CITATION.cff](CITATION.cff).
 <!-- /generated:citation -->
