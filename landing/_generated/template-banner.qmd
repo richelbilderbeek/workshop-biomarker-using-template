@@ -1,0 +1,3 @@
+::: {.template-banner}
+**Want to use this template?** Read the User Guide for step-by-step instructions on setting up and customising your training page. [View the User Guide →](https://richelbilderbeek.github.io/scilifelab-training-template-user-guide/)
+:::

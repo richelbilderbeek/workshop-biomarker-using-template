@@ -1,0 +1,2 @@
+- [Take me to the current instance](<./000000/>){.hero-cta .hero-cta--primary}
+- [Register now](<https://registration.example.com>){.hero-cta .hero-cta--secondary}

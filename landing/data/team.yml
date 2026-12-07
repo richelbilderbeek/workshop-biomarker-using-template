@@ -1,0 +1,94 @@
+team:
+
+  # This file lists the people behind the training as a whole.
+  # They are shown in the "Founders" and "Contributors" cards on the
+  # landing page.
+  #
+  # The team of one specific training instance (training leads,
+  # instructors) belongs in data/team.yml in the main folder of the
+  # repository. That file is used for the README, the citation and the
+  # Zenodo record: add the founders there too if they should be
+  # credited as authors.
+  #
+  # The generator (scripts/generate_landing.py) checks the required
+  # fields and stops the website from rendering if any required
+  # information is missing.
+
+  # ==================================================
+  # Team data rules
+  # ==================================================
+
+  # At least one team member is required.
+
+  # Required fields for every team member:
+    # - given_names (first name or names)
+    # - family_names (surname, including e.g. "van der")
+    # - roles
+    # - affiliation
+
+  # Allowed roles:
+    # - Founder: started or is responsible for the training.
+    # - Contributor: contributed materials or expertise.
+
+  # Optional fields for team members:
+    # - orcid, for example "https://orcid.org/0000-0002-1825-0097"
+    # - email
+    # - course_contact: set to true for the person to contact about
+    #   the training. They are listed as the contact in CITATION.cff,
+    #   with their email address.
+    # - citation_author: whether this person is an author of the
+    #   training. Set it to true to make them an author;
+    #   set it to false if they are not.
+
+    # Roles and authors are two different things:
+    #   - "roles" says what someone did. It is shown on the landing page
+    #     and in the README.
+    #   - "citation_author" says whether they are an author. Only authors
+    #     are named in the citation (CITATION.cff), and listed as
+    #     "creators" on Zenodo. Everyone else is still shown on the
+    #     landing page, and listed on Zenodo as "contributors".
+    #   So a Contributor can be an author too: that is the default.
+
+  members:
+
+    # --------------------------------------------------
+    # Founders
+    # --------------------------------------------------
+
+    - given_names: "Firstname1"
+      family_names: "Lastname1"
+      roles:
+        - Founder
+      affiliation: "Institution or organisation"
+      orcid: ""
+      email: ""
+      course_contact: false
+      citation_author: true
+
+    - given_names: "Firstname2"
+      family_names: "Lastname2"
+      roles:
+        - Founder
+      affiliation: "Institution or organisation"
+      orcid: ""
+      citation_author: true
+
+    # --------------------------------------------------
+    # Contributors
+    # --------------------------------------------------
+
+    - given_names: "Firstname3"
+      family_names: "Lastname3"
+      roles:
+        - Contributor
+      affiliation: "Institution or organisation"
+      orcid: ""
+      citation_author: true
+
+    - given_names: "Firstname4"
+      family_names: "Lastname4"
+      roles:
+        - Contributor
+      affiliation: "Institution or organisation"
+      orcid: ""
+      citation_author: true

@@ -1,0 +1,161 @@
+# Builds the landing page in the landing/ folder, and publishes it at
+# the root of the website, every time it changes on main. The current
+# training instance is published by deploy-instance.yml, in its own
+# folder.
+
+name: deploy-landing
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/deploy-landing.yml'
+      - 'landing/**'
+      - '_template/**'
+      # The link to the current training instance, and its registration
+      - 'data/website.yml'
+      - 'requirements.txt'
+      - 'scripts/generate_landing.py'
+      - 'scripts/renderers/fair.py'
+      - 'scripts/renderers/footer.py'
+      - 'scripts/renderers/landing.py'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    concurrency:
+      group: deploy-landing
+      cancel-in-progress: true
+    env:
+      QUARTO_VERSION: '1.3.340'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: ${{ env.QUARTO_VERSION }}
+
+      - name: Render landing
+        working-directory: landing
+        run: quarto render
+
+      - name: Create the gh-pages branch, if it doesn't exist yet
+        env:
+          GIT_AUTHOR_NAME: gh_action
+          GIT_AUTHOR_EMAIL: do_not_email@example.com
+          GIT_COMMITTER_NAME: gh_action
+          GIT_COMMITTER_EMAIL: do_not_email@example.com
+        run: |
+          set -euo pipefail
+
+          if git ls-remote --exit-code --heads origin gh-pages > /dev/null; then
+            echo "The gh-pages branch exists."
+            exit 0
+          fi
+
+          # Start gh-pages with one empty commit, unrelated to main. Another
+          # workflow may create it at the same moment: then this push is
+          # refused, which is fine, as long as the branch exists.
+          commit="$(git commit-tree "$(git mktree < /dev/null)" -m "Create gh-pages")"
+          if ! git push origin "$commit:refs/heads/gh-pages"; then
+            git ls-remote --exit-code --heads origin gh-pages > /dev/null
+          fi
+          echo "Created the gh-pages branch."
+
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages
+          fetch-depth: 1
+
+      - name: Publish landing root files
+        run: |
+          set -euo pipefail
+
+          # Copy only known root files. Never use root-level --delete sync because
+          # gh-pages also stores the training instance directory (e.g. 202505/).
+          cp landing/_site/index.html gh-pages/index.html
+          cp landing/_site/styles.css gh-pages/styles.css
+
+          # No longer used: only the current instance is published.
+          rm -f gh-pages/instances.json
+
+          # Mirror landing-owned asset directories.
+          for d in site_libs index_files img; do
+            if [ -d "landing/_site/$d" ]; then
+              mkdir -p "gh-pages/$d"
+              rsync -a --delete "landing/_site/$d/" "gh-pages/$d/"
+            else
+              rm -rf "gh-pages/$d"
+            fi
+          done
+
+          # Remove previously leaked raw config artifacts.
+          rm -rf gh-pages/data
+          rm -f gh-pages/index.md gh-pages/_config.yml
+          touch gh-pages/.nojekyll
+
+          # Deploy safety assertions.
+          if [ -d gh-pages/data ]; then
+            echo "Unexpected gh-pages/data directory still present."
+            exit 1
+          fi
+
+          if find gh-pages -maxdepth 1 -type f \( -name '*.yml' -o -name '*.yaml' \) | grep -q .; then
+            echo "Unexpected YAML files at gh-pages root:"
+            find gh-pages -maxdepth 1 -type f \( -name '*.yml' -o -name '*.yaml' \)
+            exit 1
+          fi
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          cd gh-pages
+
+          git config user.email "do_not_email@example.com"
+          git config user.name "gh_action"
+
+          git add index.html styles.css .nojekyll
+          for path in site_libs index_files img; do
+            if [ -e "$path" ]; then
+              git add --all "$path"
+            fi
+          done
+          git add -u
+
+          if git diff --cached --quiet; then
+            echo "No landing changes to publish."
+            exit 0
+          fi
+
+          git commit -m "Update landing page from main at $(date +%Y%m%d-%H%M%S)"
+
+          # A training instance may have been published at the same
+          # time: take its changes along, and try again.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:gh-pages; then
+              exit 0
+            fi
+            git pull --rebase origin gh-pages
+          done
+          exit 1

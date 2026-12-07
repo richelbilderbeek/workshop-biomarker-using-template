@@ -1,0 +1,32 @@
+# This file is generated automatically from the data files in _template/. Do not edit it by hand: edit the data files instead.
+# Validate with: cffconvert --validate
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: SciLifeLab Training Webpage Template
+abstract: A Quarto-based template for creating, publishing and maintaining FAIR, reusable training websites with GitHub Pages. A landing page lists all instances of a training, and each training instance has its own website with an overview, schedule, content pages, syllabus and information pages, generated from structured data files.
+authors:
+- family-names: Luijten
+  given-names: Ineke
+  affiliation: SciLifeLab Training Hub
+  orcid: https://orcid.org/0000-0001-5768-275X
+- family-names: Norgren
+  given-names: Nina
+  affiliation: SciLifeLab Training Hub
+  orcid: https://orcid.org/0000-0002-3823-1555
+- family-names: Panouris
+  given-names: Dimitris
+  affiliation: SciLifeLab Training Hub
+  orcid: https://orcid.org/0009-0005-2282-2982
+keywords:
+- training
+- training materials
+- course website
+- template
+- Quarto
+- GitHub Pages
+- FAIR
+- open educational resources
+license: CC-BY-4.0
+url: https://richelbilderbeek.github.io/scilifelab-training-template/
+repository-code: https://github.com/richelbilderbeek/scilifelab-training-template
+version: 1.0.0-alpha
