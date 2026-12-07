@@ -27,6 +27,6 @@ keywords:
 - FAIR
 - open educational resources
 license: CC-BY-4.0
-url: https://richelbilderbeek.github.io/scilifelab-training-template/
-repository-code: https://github.com/richelbilderbeek/scilifelab-training-template
+url: https://scilifelab.github.io/workshop-biomarker-using-template/
+repository-code: https://github.com/SciLifeLab/workshop-biomarker-using-template
 version: 1.0.0-alpha
